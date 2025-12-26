@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Machine Translation App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🌐 AI Machine Translator</h1>
+
+      <div class="lang-select">
+        <div class="lang-box">
+          <label for="sourceLang">From</label>
+          <select id="sourceLang">
+            {% for lang in languages %}
+              <option value="{{ lang }}" {% if lang == default_source %}selected{% endif %}>{{ lang }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="lang-box">
+          <label for="targetLang">To</label>
+          <select id="targetLang">
+            {% for lang in languages %}
+              <option value="{{ lang }}" {% if lang == default_target %}selected{% endif %}>{{ lang }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <textarea id="inputText" placeholder="Type text here..." rows="5"></textarea>
+      <button id="translateBtn">🔁 Translate</button>
+
+      <div class="output-box" id="outputBox">
+        <h2>Translation:</h2>
+        <p id="translatedText">Your translation will appear here.</p>
+        <span id="processingTime"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
